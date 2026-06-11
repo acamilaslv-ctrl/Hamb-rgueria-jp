@@ -1,0 +1,888 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<meta name="theme-color" content="#E87B1E"/>
+<meta name="apple-mobile-web-app-capable" content="yes"/>
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"/>
+<meta name="apple-mobile-web-app-title" content="JP Burger"/>
+<link rel="manifest" href="manifest.json"/>
+<link rel="apple-touch-icon" href="icon-192.svg"/>
+<title>Hamburgueria JP 🍔</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
+<style>
+:root{
+  --laranja:#E87B1E;--laranja2:#C4660F;--dourado:#F5A623;
+  --preto:#0A0A0A;--c1:#161616;--c2:#1F1F1F;--c3:#2A2A2A;--c4:#333;
+  --texto:#F0F0F0;--muted:#888;--verde:#22C55E;--vermelho:#EF4444;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{background:var(--preto);color:var(--texto);font-family:'Inter',sans-serif;min-height:100vh;overscroll-behavior:none;}
+button,input,select,textarea{font-family:'Inter',sans-serif;}
+
+/* HEADER */
+header{
+  background:var(--c1);border-bottom:3px solid var(--laranja);
+  padding:12px 16px;display:flex;align-items:center;gap:12px;
+  position:sticky;top:0;z-index:90;
+}
+.logo-svg{width:46px;height:46px;flex-shrink:0;border-radius:50%;overflow:hidden;box-shadow:0 0 18px rgba(232,123,30,.45);}
+.hinfo h1{font-family:'Bebas Neue',sans-serif;font-size:21px;letter-spacing:2px;color:var(--laranja);}
+.hinfo p{font-size:11px;color:var(--muted);}
+.cart-fab{
+  margin-left:auto;background:var(--laranja);border:none;border-radius:12px;
+  padding:9px 13px;color:#fff;font-weight:700;font-size:13px;
+  display:flex;align-items:center;gap:6px;transition:.2s;white-space:nowrap;
+}
+.cart-fab:hover{background:var(--laranja2);}
+.cbadge{
+  background:#fff;color:var(--laranja);border-radius:50%;
+  width:20px;height:20px;display:flex;align-items:center;justify-content:center;
+  font-size:11px;font-weight:800;transition:transform .15s;
+}
+
+/* INSTALL BANNER */
+.install-banner{
+  display:none;background:rgba(232,123,30,.12);border-bottom:1px solid rgba(232,123,30,.3);
+  padding:10px 16px;align-items:center;gap:10px;
+}
+.install-banner.show{display:flex;}
+.install-banner p{flex:1;font-size:12px;color:var(--dourado);line-height:1.4;}
+.install-btn{background:var(--laranja);border:none;border-radius:8px;padding:7px 12px;color:#fff;font-size:12px;font-weight:700;white-space:nowrap;}
+.install-x{background:none;border:none;color:var(--muted);font-size:18px;padding:0 4px;}
+
+/* NOTIF BANNER */
+.notif-banner{
+  display:none;background:rgba(34,197,94,.08);border-bottom:1px solid rgba(34,197,94,.2);
+  padding:10px 16px;align-items:center;gap:10px;
+}
+.notif-banner.show{display:flex;}
+.notif-banner p{flex:1;font-size:12px;color:var(--verde);line-height:1.4;}
+.notif-btn{background:var(--verde);border:none;border-radius:8px;padding:7px 12px;color:#fff;font-size:12px;font-weight:700;}
+.notif-x{background:none;border:none;color:var(--muted);font-size:18px;padding:0 4px;}
+
+/* HERO */
+.hero{
+  background:linear-gradient(135deg,#1a0800,#2d1200,#1a0800);
+  padding:26px 16px;text-align:center;border-bottom:1px solid #222;
+}
+.hero-logo{width:80px;height:80px;margin:0 auto 12px;border-radius:50%;overflow:hidden;box-shadow:0 0 30px rgba(232,123,30,.5);}
+.hero h2{
+  font-family:'Bebas Neue',sans-serif;font-size:36px;letter-spacing:3px;
+  background:linear-gradient(90deg,var(--laranja),var(--dourado));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+}
+.hero p{color:var(--muted);margin-top:5px;font-size:13px;}
+.badge-h{
+  display:inline-flex;align-items:center;gap:5px;
+  background:rgba(232,123,30,.12);border:1px solid rgba(232,123,30,.3);
+  border-radius:20px;padding:5px 12px;font-size:12px;color:var(--dourado);margin-top:10px;
+}
+
+/* TABS */
+.tabs{display:flex;padding:12px 16px 0;border-bottom:1px solid #222;overflow-x:auto;gap:2px;scrollbar-width:none;}
+.tabs::-webkit-scrollbar{display:none;}
+.tab{
+  background:none;border:none;color:var(--muted);font-size:13px;font-weight:600;
+  padding:8px 14px;border-bottom:3px solid transparent;white-space:nowrap;transition:.2s;
+}
+.tab.ativo{color:var(--laranja);border-bottom-color:var(--laranja);}
+
+/* CARDÁPIO */
+.secao{padding:16px;max-width:680px;margin:0 auto;}
+.sec-title{font-family:'Bebas Neue',sans-serif;font-size:19px;letter-spacing:2px;color:var(--laranja);margin-bottom:12px;}
+.grid{display:flex;flex-direction:column;gap:9px;}
+.item-card{
+  background:var(--c3);border-radius:13px;padding:13px;
+  display:flex;align-items:center;gap:11px;border:1px solid var(--c4);transition:.2s;
+}
+.item-card:hover{border-color:var(--laranja);}
+.item-emoji{font-size:30px;width:46px;height:46px;display:flex;align-items:center;justify-content:center;background:var(--c2);border-radius:10px;flex-shrink:0;}
+.item-info{flex:1;min-width:0;}
+.item-nome{font-weight:700;font-size:14px;margin-bottom:2px;}
+.item-desc{font-size:11px;color:var(--muted);line-height:1.4;}
+.item-preco{font-family:'Bebas Neue',sans-serif;font-size:18px;color:var(--dourado);margin-top:3px;}
+.add-btn{
+  background:var(--laranja);border:none;border-radius:9px;
+  width:34px;height:34px;color:#fff;font-size:20px;font-weight:700;
+  display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:.15s;
+}
+.add-btn:hover{background:var(--laranja2);}
+.add-btn:active{transform:scale(.88);}
+.vazio-cat{text-align:center;padding:30px;color:var(--muted);font-size:13px;}
+
+/* OVERLAY */
+.overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.78);z-index:200;backdrop-filter:blur(4px);}
+.overlay.aberto{display:flex;align-items:flex-end;justify-content:center;}
+
+/* MODAL */
+.modal{
+  background:var(--c1);border-radius:22px 22px 0 0;
+  width:100%;max-width:680px;max-height:93vh;overflow-y:auto;
+  padding:20px 16px;border-top:3px solid var(--laranja);
+}
+.modal-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;}
+.modal-header h2{font-family:'Bebas Neue',sans-serif;font-size:23px;letter-spacing:2px;color:var(--laranja);}
+.fechar{background:var(--c3);border:none;color:var(--texto);width:32px;height:32px;border-radius:50%;font-size:16px;display:flex;align-items:center;justify-content:center;}
+
+/* CART */
+.cart-vazio{text-align:center;padding:34px;color:var(--muted);}
+.cart-vazio span{font-size:40px;display:block;margin-bottom:8px;}
+.cart-item{display:flex;align-items:center;gap:9px;padding:10px 0;border-bottom:1px solid var(--c3);}
+.ci-emoji{font-size:20px;}
+.ci-nome{flex:1;font-weight:600;font-size:13px;}
+.ci-preco{color:var(--dourado);font-weight:700;font-size:13px;white-space:nowrap;}
+.qty-wrap{display:flex;align-items:center;gap:7px;}
+.qty-btn{background:var(--c3);border:none;color:var(--texto);width:26px;height:26px;border-radius:7px;font-size:15px;display:flex;align-items:center;justify-content:center;transition:.15s;}
+.qty-btn:hover{background:var(--laranja);}
+.qty-n{font-weight:700;min-width:16px;text-align:center;font-size:13px;}
+.divider{border:none;border-top:1px solid var(--c3);margin:14px 0;}
+.flabel{font-size:11px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.5px;display:block;margin-bottom:4px;margin-top:11px;}
+.finput{width:100%;background:var(--c2);border:1px solid var(--c4);border-radius:9px;padding:10px 12px;color:var(--texto);font-size:13px;outline:none;transition:.2s;}
+.finput:focus{border-color:var(--laranja);}
+textarea.finput{resize:none;height:62px;}
+.frow{display:flex;gap:8px;}
+.frow .fg{flex:1;}
+
+/* TIPO */
+.tipo-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-bottom:12px;}
+.tipo-opt{background:var(--c3);border:2px solid var(--c4);border-radius:11px;padding:9px 5px;text-align:center;font-size:11px;font-weight:600;color:var(--muted);transition:.2s;cursor:pointer;}
+.tipo-opt span{display:block;font-size:20px;margin-bottom:3px;}
+.tipo-opt.sel{border-color:var(--laranja);color:var(--texto);background:rgba(232,123,30,.1);}
+
+/* TOTAL */
+.total-bar{background:rgba(232,123,30,.08);border:1px solid rgba(232,123,30,.22);border-radius:11px;padding:11px 13px;margin:12px 0;display:flex;justify-content:space-between;align-items:center;}
+.total-bar span:first-child{font-size:13px;color:var(--muted);}
+.total-val{font-family:'Bebas Neue',sans-serif;font-size:26px;color:var(--dourado);}
+
+/* PIX */
+.pix-box{background:rgba(34,197,94,.07);border:1px solid rgba(34,197,94,.22);border-radius:11px;padding:13px;margin-bottom:12px;display:none;}
+.pix-box.show{display:block;}
+.pix-title{font-weight:700;font-size:13px;color:var(--verde);margin-bottom:8px;}
+.pix-key-wrap{background:var(--c2);border:1px dashed rgba(34,197,94,.4);border-radius:8px;padding:9px 11px;display:flex;align-items:center;justify-content:space-between;gap:8px;}
+.pix-key{font-size:13px;font-weight:700;color:#fff;word-break:break-all;}
+.pix-copy{background:var(--verde);border:none;color:#fff;border-radius:7px;padding:6px 10px;font-size:11px;font-weight:700;white-space:nowrap;cursor:pointer;}
+.pix-inst{font-size:11px;color:var(--muted);margin-top:7px;line-height:1.5;}
+
+/* BOTÃO */
+.print-btn{width:100%;background:linear-gradient(135deg,var(--laranja),var(--laranja2));border:none;border-radius:13px;padding:14px;color:#fff;font-size:15px;font-weight:800;display:flex;align-items:center;justify-content:center;gap:8px;transition:.2s;}
+.print-btn:hover{opacity:.9;}
+.print-btn:active{transform:scale(.98);}
+
+/* SUCESSO */
+.sucesso-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.88);z-index:300;align-items:center;justify-content:center;padding:20px;}
+.sucesso-overlay.aberto{display:flex;}
+.sucesso-box{background:var(--c1);border-radius:20px;padding:30px 22px;max-width:340px;width:100%;border:2px solid var(--laranja);text-align:center;}
+.sucesso-box .sicon{font-size:54px;margin-bottom:10px;}
+.sucesso-box h3{font-family:'Bebas Neue',sans-serif;font-size:25px;color:var(--laranja);letter-spacing:2px;margin-bottom:8px;}
+.sucesso-box p{color:var(--muted);font-size:13px;line-height:1.6;}
+.sucesso-close{margin-top:16px;background:var(--laranja);border:none;border-radius:11px;padding:11px 26px;color:#fff;font-weight:700;font-size:14px;cursor:pointer;}
+
+/* ALERTA PEDIDO (painel caixa) */
+.pedido-alerta{
+  display:none;position:fixed;top:16px;left:50%;transform:translateX(-50%);
+  background:var(--c1);border:2px solid var(--laranja);border-radius:16px;
+  padding:16px 20px;z-index:500;min-width:280px;max-width:360px;
+  box-shadow:0 8px 32px rgba(0,0,0,.6);animation:slideDown .3s ease;
+}
+.pedido-alerta.show{display:block;}
+@keyframes slideDown{from{opacity:0;transform:translateX(-50%) translateY(-20px)}to{opacity:1;transform:translateX(-50%) translateY(0)}}
+.alerta-header{display:flex;align-items:center;gap:8px;margin-bottom:10px;}
+.alerta-icon{font-size:28px;animation:pulsar .6s infinite alternate;}
+@keyframes pulsar{from{transform:scale(1)}to{transform:scale(1.15)}}
+.alerta-title{font-family:'Bebas Neue',sans-serif;font-size:20px;color:var(--laranja);letter-spacing:1px;}
+.alerta-body{font-size:13px;color:var(--texto);line-height:1.5;margin-bottom:12px;}
+.alerta-num{font-family:'Bebas Neue',sans-serif;font-size:26px;color:var(--dourado);}
+.alerta-fechar{background:var(--laranja);border:none;border-radius:9px;padding:8px 18px;color:#fff;font-weight:700;font-size:13px;width:100%;cursor:pointer;}
+
+/* ADMIN */
+.admin-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.93);z-index:400;align-items:flex-start;justify-content:center;overflow-y:auto;padding:16px;}
+.admin-overlay.aberto{display:flex;}
+.admin-panel{background:var(--c1);border-radius:18px;width:100%;max-width:700px;border:2px solid var(--laranja);padding:22px 16px;margin:auto;}
+.admin-panel h2{font-family:'Bebas Neue',sans-serif;font-size:24px;letter-spacing:2px;color:var(--laranja);margin-bottom:3px;}
+.admin-panel p.sub{font-size:12px;color:var(--muted);margin-bottom:16px;}
+.login-form{max-width:300px;margin:0 auto;text-align:center;padding:18px 0;}
+.login-form h3{font-family:'Bebas Neue',sans-serif;font-size:21px;color:var(--laranja);letter-spacing:2px;margin-bottom:16px;}
+.login-erro{color:var(--vermelho);font-size:12px;margin-top:7px;display:none;}
+.login-btn{width:100%;background:var(--laranja);border:none;border-radius:10px;padding:12px;color:#fff;font-weight:700;font-size:14px;margin-top:10px;cursor:pointer;}
+.admin-tabs{display:flex;gap:4px;margin-bottom:16px;flex-wrap:wrap;}
+.atab{background:var(--c3);border:1px solid var(--c4);border-radius:9px;padding:7px 13px;font-size:12px;font-weight:600;color:var(--muted);transition:.2s;cursor:pointer;}
+.atab.ativo{background:rgba(232,123,30,.15);border-color:var(--laranja);color:var(--laranja);}
+.admin-item{background:var(--c2);border:1px solid var(--c4);border-radius:11px;padding:12px;margin-bottom:9px;}
+.admin-item-top{display:flex;align-items:center;gap:9px;margin-bottom:9px;}
+.emoji-sel{font-size:24px;background:var(--c3);border-radius:8px;width:42px;height:42px;display:flex;align-items:center;justify-content:center;border:1px solid var(--c4);}
+.item-id{font-size:10px;color:var(--muted);}
+.arow{display:flex;gap:7px;}
+.arow .af{flex:1;}
+.af input,.af textarea,.af select{width:100%;background:var(--c3);border:1px solid var(--c4);border-radius:8px;padding:8px 10px;color:var(--texto);font-size:12px;outline:none;}
+.af input:focus,.af textarea:focus,.af select:focus{border-color:var(--laranja);}
+.af textarea{resize:none;height:48px;}
+.af label{display:block;font-size:10px;color:var(--muted);margin-bottom:3px;font-weight:600;text-transform:uppercase;}
+.del-btn{background:rgba(239,68,68,.13);border:1px solid rgba(239,68,68,.28);color:var(--vermelho);border-radius:7px;padding:5px 9px;font-size:11px;font-weight:600;cursor:pointer;}
+.novo-btn{width:100%;background:rgba(232,123,30,.08);border:1px dashed var(--laranja);border-radius:10px;padding:10px;color:var(--laranja);font-weight:600;font-size:13px;margin-top:7px;cursor:pointer;transition:.2s;}
+.novo-btn:hover{background:rgba(232,123,30,.18);}
+.salvar-btn{width:100%;background:linear-gradient(135deg,var(--laranja),var(--laranja2));border:none;border-radius:12px;padding:13px;color:#fff;font-weight:800;font-size:14px;margin-top:14px;cursor:pointer;}
+.salvar-ok{background:rgba(34,197,94,.09);border:1px solid rgba(34,197,94,.28);border-radius:9px;padding:8px;text-align:center;color:var(--verde);font-size:13px;font-weight:600;display:none;margin-top:7px;}
+.cfg-sec{margin-bottom:18px;}
+.cfg-sec h4{font-size:14px;font-weight:700;margin-bottom:9px;color:var(--dourado);}
+.cfg-row{display:flex;gap:8px;align-items:flex-end;margin-bottom:7px;}
+.cfg-row .af{flex:1;}
+.admin-link{position:fixed;bottom:16px;right:16px;background:var(--c2);border:1px solid var(--c4);border-radius:50%;width:42px;height:42px;display:flex;align-items:center;justify-content:center;font-size:18px;z-index:80;transition:.2s;cursor:pointer;}
+.admin-link:hover{border-color:var(--laranja);}
+
+@media print{
+  body *{visibility:hidden;}
+  #print-area,#print-area *{visibility:visible;}
+  #print-area{position:fixed;left:0;top:0;width:80mm;font-family:'Courier New',monospace;font-size:12px;color:#000;background:#fff;padding:6px;}
+}
+#print-area{display:none;}
+@media(max-width:380px){.hero h2{font-size:28px;}.tipo-opt span{font-size:17px;}}
+</style>
+</head>
+<body>
+
+<!-- BANNERS -->
+<div class="install-banner" id="install-banner">
+  <p>📲 <strong>Instale como app!</strong> Acesse mais rápido direto da tela inicial.</p>
+  <button class="install-btn" id="install-btn" onclick="instalarApp()">Instalar</button>
+  <button class="install-x" onclick="document.getElementById('install-banner').classList.remove('show')">✕</button>
+</div>
+<div class="notif-banner" id="notif-banner">
+  <p>🔔 <strong>Ative as notificações</strong> para receber novos pedidos na hora!</p>
+  <button class="notif-btn" onclick="pedirNotificacao()">Ativar</button>
+  <button class="notif-x" onclick="document.getElementById('notif-banner').classList.remove('show')">✕</button>
+</div>
+
+<!-- HEADER -->
+<header>
+  <div class="logo-svg">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 192 192">
+      <circle cx="96" cy="96" r="96" fill="#1a1a1a"/>
+      <circle cx="96" cy="96" r="90" fill="#E87B1E"/>
+      <circle cx="96" cy="96" r="84" fill="none" stroke="#1a1a1a" stroke-width="3"/>
+      <g transform="translate(78,46)" fill="#1a1a1a">
+        <ellipse cx="14" cy="0" rx="22" ry="8"/>
+        <rect x="-8" y="7" width="44" height="4" fill="#c4660f"/>
+        <rect x="-8" y="11" width="44" height="7" rx="3.5"/>
+      </g>
+      <g transform="translate(128,48)">
+        <rect x="-5" y="0" width="10" height="19" rx="2" fill="#1a1a1a"/>
+        <rect x="-2.5" y="-7" width="2.5" height="9" rx="1.2" fill="#1a1a1a"/>
+        <rect x="1"  y="-10" width="2.5" height="11" rx="1.2" fill="#1a1a1a"/>
+        <rect x="4.5" y="-6" width="2.5" height="8" rx="1.2" fill="#1a1a1a"/>
+      </g>
+      <text x="96" y="128" font-family="Arial Black,sans-serif" font-weight="900" font-size="50" fill="#1a1a1a" text-anchor="middle" letter-spacing="4">JP</text>
+      <text x="96" y="150" font-family="Arial,sans-serif" font-weight="700" font-size="12" fill="#1a1a1a" text-anchor="middle" letter-spacing="2">HAMBURGUERIA</text>
+      <line x1="32" y1="156" x2="160" y2="156" stroke="#1a1a1a" stroke-width="1.5"/>
+    </svg>
+  </div>
+  <div class="hinfo">
+    <h1>HAMBURGUERIA JP</h1>
+    <p id="header-local">Ourém-PA · 18h às 22h30</p>
+  </div>
+  <button class="cart-fab" onclick="abrirCarrinho()">
+    🛒 Pedido <span class="cbadge" id="cart-count">0</span>
+  </button>
+</header>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-logo">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 192 192" style="width:100%;height:100%;">
+      <circle cx="96" cy="96" r="96" fill="#1a1a1a"/>
+      <circle cx="96" cy="96" r="90" fill="#E87B1E"/>
+      <circle cx="96" cy="96" r="84" fill="none" stroke="#1a1a1a" stroke-width="3"/>
+      <g transform="translate(78,46)" fill="#1a1a1a">
+        <ellipse cx="14" cy="0" rx="22" ry="8"/>
+        <rect x="-8" y="7" width="44" height="4" fill="#c4660f"/>
+        <rect x="-8" y="11" width="44" height="7" rx="3.5"/>
+      </g>
+      <g transform="translate(128,48)">
+        <rect x="-5" y="0" width="10" height="19" rx="2" fill="#1a1a1a"/>
+        <rect x="-2.5" y="-7" width="2.5" height="9" rx="1.2" fill="#1a1a1a"/>
+        <rect x="1" y="-10" width="2.5" height="11" rx="1.2" fill="#1a1a1a"/>
+        <rect x="4.5" y="-6" width="2.5" height="8" rx="1.2" fill="#1a1a1a"/>
+      </g>
+      <text x="96" y="128" font-family="Arial Black,sans-serif" font-weight="900" font-size="50" fill="#1a1a1a" text-anchor="middle" letter-spacing="4">JP</text>
+      <text x="96" y="150" font-family="Arial,sans-serif" font-weight="700" font-size="12" fill="#1a1a1a" text-anchor="middle" letter-spacing="2">HAMBURGUERIA</text>
+      <line x1="32" y1="156" x2="160" y2="156" stroke="#1a1a1a" stroke-width="1.5"/>
+    </svg>
+  </div>
+  <h2>HAMBÚRGUERES<br>ARTESANAIS</h2>
+  <p>Feito na hora, do jeito que você gosta 🔥</p>
+  <div class="badge-h">🕕 Aberto: <span id="hero-horario">18h às 22h30</span></div>
+</div>
+
+<!-- TABS -->
+<div class="tabs">
+  <button class="tab ativo" onclick="mostrarTab('hamburgueres',this)">🍔 Hambúrgueres</button>
+  <button class="tab" onclick="mostrarTab('combos',this)">🍟 Combos</button>
+  <button class="tab" onclick="mostrarTab('bebidas',this)">🥤 Bebidas</button>
+  <button class="tab" onclick="mostrarTab('extras',this)">➕ Extras</button>
+</div>
+
+<!-- CARDÁPIO -->
+<div class="secao">
+  <div id="tab-hamburgueres"><div class="sec-title">🍔 Hambúrgueres</div><div class="grid" id="grid-hamburgueres"></div></div>
+  <div id="tab-combos" style="display:none"><div class="sec-title">🍟 Combos</div><div class="grid" id="grid-combos"></div></div>
+  <div id="tab-bebidas" style="display:none"><div class="sec-title">🥤 Bebidas</div><div class="grid" id="grid-bebidas"></div></div>
+  <div id="tab-extras" style="display:none"><div class="sec-title">➕ Extras</div><div class="grid" id="grid-extras"></div></div>
+</div>
+
+<!-- CARRINHO -->
+<div class="overlay" id="overlay" onclick="if(event.target===this)fecharCarrinho()">
+  <div class="modal">
+    <div class="modal-header">
+      <h2>🛒 SEU PEDIDO</h2>
+      <button class="fechar" onclick="fecharCarrinho()">✕</button>
+    </div>
+    <div id="cart-lista"></div>
+    <div id="pedido-form" style="display:none">
+      <hr class="divider"/>
+      <div class="flabel" style="margin-top:0">Como vai ser?</div>
+      <div class="tipo-grid">
+        <div class="tipo-opt sel" id="tipo-local" onclick="selecionarTipo('local')"><span>🪑</span>No local</div>
+        <div class="tipo-opt" id="tipo-retirada" onclick="selecionarTipo('retirada')"><span>🏃</span>Retirada</div>
+        <div class="tipo-opt" id="tipo-delivery" onclick="selecionarTipo('delivery')"><span>🛵</span>Delivery</div>
+      </div>
+      <label class="flabel">Nome do cliente</label>
+      <input class="finput" id="cli-nome" placeholder="Ex: João Silva"/>
+      <div id="campo-end" style="display:none">
+        <label class="flabel">Endereço de entrega</label>
+        <input class="finput" id="cli-end" placeholder="Rua, número, bairro..."/>
+      </div>
+      <div class="frow">
+        <div class="fg">
+          <label class="flabel">Pagamento</label>
+          <select class="finput" id="cli-pag" onchange="verificarPix();verificarTroco()">
+            <option value="Dinheiro">💵 Dinheiro</option>
+            <option value="PIX">📲 PIX</option>
+            <option value="Cartão Débito">💳 Cartão Débito</option>
+            <option value="Cartão Crédito">💳 Cartão Crédito</option>
+          </select>
+        </div>
+        <div class="fg" id="troco-wrap" style="display:none">
+          <label class="flabel">Troco para</label>
+          <input class="finput" id="cli-troco" placeholder="R$ 50,00"/>
+        </div>
+      </div>
+      <div class="pix-box" id="pix-box">
+        <div class="pix-title">📲 Pagamento via PIX</div>
+        <div class="pix-key-wrap">
+          <span class="pix-key" id="pix-chave-display">—</span>
+          <button class="pix-copy" onclick="copiarPix()">Copiar</button>
+        </div>
+        <div class="pix-inst">Faça o PIX antes de confirmar.<br/>Envie o comprovante via WhatsApp.</div>
+      </div>
+      <label class="flabel">Observações</label>
+      <textarea class="finput" id="cli-obs" placeholder="Sem cebola, ponto bem passado..."></textarea>
+      <div class="total-bar">
+        <span>Total do pedido</span>
+        <span class="total-val" id="total-display">R$ 0,00</span>
+      </div>
+      <button class="print-btn" onclick="confirmarPedido()">🖨️ CONFIRMAR E IMPRIMIR PEDIDO</button>
+    </div>
+  </div>
+</div>
+
+<!-- SUCESSO -->
+<div class="sucesso-overlay" id="sucesso-overlay">
+  <div class="sucesso-box">
+    <div class="sicon">✅</div>
+    <h3>PEDIDO ENVIADO!</h3>
+    <p id="sucesso-msg">Pedido impresso! 🔥</p>
+    <button class="sucesso-close" onclick="fecharSucesso()">Novo Pedido</button>
+  </div>
+</div>
+
+<!-- ALERTA NOVO PEDIDO (caixa) -->
+<div class="pedido-alerta" id="pedido-alerta">
+  <div class="alerta-header">
+    <span class="alerta-icon">🍔</span>
+    <span class="alerta-title">NOVO PEDIDO!</span>
+  </div>
+  <div class="alerta-body">
+    <div class="alerta-num" id="alerta-num">#001</div>
+    <div id="alerta-info" style="margin-top:4px;color:var(--muted);font-size:12px;"></div>
+  </div>
+  <button class="alerta-fechar" onclick="fecharAlerta()">✅ Entendido — Preparar!</button>
+</div>
+
+<!-- ADMIN LINK -->
+<button class="admin-link" title="Painel Admin" onclick="abrirAdmin()">⚙️</button>
+
+<!-- ADMIN OVERLAY -->
+<div class="admin-overlay" id="admin-overlay">
+  <div class="admin-panel">
+    <div style="display:flex;justify-content:space-between;align-items:center;">
+      <div><h2>⚙️ PAINEL ADMIN</h2><p class="sub">Hamburgueria JP — gerencie tudo aqui</p></div>
+      <button class="fechar" onclick="fecharAdmin()">✕</button>
+    </div>
+
+    <!-- LOGIN -->
+    <div id="admin-login">
+      <div class="login-form">
+        <h3>🔐 ACESSO ADMIN</h3>
+        <label class="flabel">Senha</label>
+        <input class="finput" type="password" id="admin-senha" placeholder="Digite a senha" onkeydown="if(event.key==='Enter')fazerLogin()"/>
+        <div class="login-erro" id="login-erro">Senha incorreta. Tente novamente.</div>
+        <button class="login-btn" onclick="fazerLogin()">Entrar</button>
+      </div>
+    </div>
+
+    <!-- PAINEL -->
+    <div id="admin-conteudo" style="display:none">
+      <div class="admin-tabs">
+        <button class="atab ativo" onclick="adminTab('cardapio',this)">🍔 Cardápio</button>
+        <button class="atab" onclick="adminTab('config',this)">⚙️ Configurações</button>
+        <button class="atab" onclick="adminTab('senha',this)">🔐 Senha</button>
+      </div>
+
+      <!-- CARDÁPIO -->
+      <div id="admin-cardapio">
+        <div class="admin-tabs" style="margin-bottom:11px;">
+          <button class="atab ativo" onclick="catTab('hamburgueres',this)">🍔 Hambúrgueres</button>
+          <button class="atab" onclick="catTab('combos',this)">🍟 Combos</button>
+          <button class="atab" onclick="catTab('bebidas',this)">🥤 Bebidas</button>
+          <button class="atab" onclick="catTab('extras',this)">➕ Extras</button>
+        </div>
+        <div id="admin-itens-lista"></div>
+        <button class="novo-btn" onclick="novoItem()">+ Adicionar item</button>
+        <button class="salvar-btn" onclick="salvarCardapio()">💾 Salvar Cardápio</button>
+        <div class="salvar-ok" id="salvar-ok">✅ Cardápio salvo com sucesso!</div>
+      </div>
+
+      <!-- CONFIG -->
+      <div id="admin-config" style="display:none">
+        <div class="cfg-sec">
+          <h4>📲 Chave PIX</h4>
+          <div class="cfg-row">
+            <div class="af"><label>Tipo</label>
+              <select class="finput" id="cfg-pix-tipo">
+                <option value="CPF">CPF</option><option value="Telefone">Telefone</option>
+                <option value="E-mail">E-mail</option><option value="Chave aleatória">Chave aleatória</option>
+              </select>
+            </div>
+            <div class="af"><label>Chave PIX</label><input class="finput" id="cfg-pix-chave" placeholder="000.000.000-00"/></div>
+          </div>
+          <div class="af"><label>Nome do favorecido</label><input class="finput" id="cfg-pix-nome" placeholder="João Pedro"/></div>
+        </div>
+        <div class="cfg-sec">
+          <h4>🏪 Informações da Loja</h4>
+          <div class="af" style="margin-bottom:7px;"><label>Endereço / Localização</label><input class="finput" id="cfg-endereco" placeholder="Praça da Prefeitura, Ourém-PA"/></div>
+          <div class="af" style="margin-bottom:7px;"><label>Horário de funcionamento</label><input class="finput" id="cfg-horario" placeholder="18h às 22h30"/></div>
+          <div class="af"><label>WhatsApp (com DDD)</label><input class="finput" id="cfg-whats" placeholder="5591985023227"/></div>
+        </div>
+        <button class="salvar-btn" onclick="salvarConfig()">💾 Salvar Configurações</button>
+        <div class="salvar-ok" id="config-ok">✅ Configurações salvas!</div>
+      </div>
+
+      <!-- SENHA -->
+      <div id="admin-senha-sec" style="display:none">
+        <div class="cfg-sec">
+          <h4>🔐 Alterar Senha do Admin</h4>
+          <div class="af" style="margin-bottom:7px;"><label>Senha atual</label><input class="finput" type="password" id="senha-atual" placeholder="Senha atual"/></div>
+          <div class="af" style="margin-bottom:7px;"><label>Nova senha</label><input class="finput" type="password" id="senha-nova" placeholder="Nova senha (mín. 4 caracteres)"/></div>
+          <div class="af"><label>Confirmar nova senha</label><input class="finput" type="password" id="senha-conf" placeholder="Repita a nova senha"/></div>
+          <div class="login-erro" id="senha-erro" style="display:none;margin-top:6px;"></div>
+        </div>
+        <button class="salvar-btn" onclick="alterarSenha()">🔐 Alterar Senha</button>
+        <div class="salvar-ok" id="senha-ok">✅ Senha alterada!</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="print-area"></div>
+
+<script>
+// ── STORAGE ──
+const S={
+  get:(k,d)=>{try{const v=localStorage.getItem('jp_'+k);return v?JSON.parse(v):d;}catch{return d;}},
+  set:(k,v)=>{try{localStorage.setItem('jp_'+k,JSON.stringify(v));}catch{}}
+};
+
+// ── DEFAULTS ──
+const CFG0={pix_tipo:'CPF',pix_chave:'',pix_nome:'Hamburgueria JP',endereco:'Praça da Prefeitura, Ourém-PA',horario:'18h às 22h30',whats:'5591985023227',senha:'JP'};
+const CAT0={
+  hamburgueres:[{id:'h1',emoji:'🍔',nome:'JP Clássico',desc:'Blend 180g, queijo, alface, tomate, molho da casa',preco:18},{id:'h2',emoji:'🔥',nome:'JP Smash',desc:'Duplo smash 2x120g, cheddar, picles, cebola caramelizada',preco:25},{id:'h3',emoji:'🧀',nome:'JP Cheddar Bacon',desc:'Blend 180g, cheddar cremoso, bacon crocante, barbecue',preco:23}],
+  combos:[{id:'c1',emoji:'🍟',nome:'Combo Clássico',desc:'JP Clássico + Batata M + Refri 350ml',preco:28},{id:'c2',emoji:'🔥',nome:'Combo Smash',desc:'JP Smash + Batata G + Refri 350ml',preco:35}],
+  bebidas:[{id:'b1',emoji:'🥤',nome:'Refrigerante 350ml',desc:'Coca, Guaraná, Sprite, Fanta',preco:5},{id:'b2',emoji:'💧',nome:'Água 500ml',desc:'Com ou sem gás',preco:3}],
+  extras:[{id:'e1',emoji:'🥓',nome:'Bacon extra',desc:'Porção de bacon crocante adicional',preco:4},{id:'e2',emoji:'🧀',nome:'Queijo extra',desc:'Fatia de queijo adicional',preco:2}]
+};
+
+const getCfg=()=>S.get('config',CFG0);
+const setCfg=v=>S.set('config',v);
+const getCat=()=>S.get('cardapio',CAT0);
+const setCat=v=>S.set('cardapio',v);
+
+// ── ESTADO ──
+let carrinho=[], tipoAtual='local', catAdmin='hamburgueres', adminLogado=false;
+let bufAdmin={};
+let numPedido=S.get('num_pedido',0)+1;
+let deferredInstall=null;
+let audioCtx=null;
+
+// ── PWA INSTALL ──
+window.addEventListener('beforeinstallprompt',e=>{
+  e.preventDefault(); deferredInstall=e;
+  document.getElementById('install-banner').classList.add('show');
+});
+function instalarApp(){
+  if(!deferredInstall)return;
+  deferredInstall.prompt();
+  deferredInstall.userChoice.then(()=>{
+    deferredInstall=null;
+    document.getElementById('install-banner').classList.remove('show');
+  });
+}
+
+// ── SERVICE WORKER ──
+if('serviceWorker' in navigator){
+  navigator.serviceWorker.register('./sw.js').then(reg=>{
+    console.log('SW registrado',reg.scope);
+  }).catch(e=>console.log('SW erro',e));
+}
+
+// ── NOTIFICAÇÕES ──
+function pedirNotificacao(){
+  if(!('Notification' in window)){alert('Seu navegador não suporta notificações.');return;}
+  Notification.requestPermission().then(p=>{
+    document.getElementById('notif-banner').classList.remove('show');
+    if(p==='granted'){
+      new Notification('🍔 Hamburgueria JP',{body:'Notificações ativadas! Você receberá os pedidos aqui.',icon:'./icon-192.svg'});
+    }
+  });
+}
+
+function mostrarBannerNotif(){
+  if('Notification' in window && Notification.permission==='default'){
+    setTimeout(()=>document.getElementById('notif-banner').classList.add('show'),2000);
+  }
+}
+
+// ── SOM ALERTA ──
+function tocarSom(){
+  try{
+    if(!audioCtx) audioCtx=new(window.AudioContext||window.webkitAudioContext)();
+    const notas=[523,659,784,1047];
+    notas.forEach((freq,i)=>{
+      const osc=audioCtx.createOscillator();
+      const gain=audioCtx.createGain();
+      osc.connect(gain); gain.connect(audioCtx.destination);
+      osc.frequency.value=freq; osc.type='sine';
+      gain.gain.setValueAtTime(0.3,audioCtx.currentTime+i*0.15);
+      gain.gain.exponentialRampToValueAtTime(0.001,audioCtx.currentTime+i*0.15+0.3);
+      osc.start(audioCtx.currentTime+i*0.15);
+      osc.stop(audioCtx.currentTime+i*0.15+0.3);
+    });
+  }catch(e){}
+}
+
+// ── NOTIF + ALERTA VISUAL ──
+function dispararAlerta(numStr,nome,tipo,total){
+  // Som
+  tocarSom();
+  // Vibração
+  if(navigator.vibrate) navigator.vibrate([300,100,300,100,300]);
+  // Alerta visual na tela
+  document.getElementById('alerta-num').textContent='#'+numStr;
+  document.getElementById('alerta-info').textContent=nome+' · '+tipo+' · '+fmtPreco(total);
+  document.getElementById('pedido-alerta').classList.add('show');
+  // Notificação do navegador
+  if('Notification' in window && Notification.permission==='granted'){
+    new Notification('🍔 Novo Pedido #'+numStr,{
+      body:nome+' · '+tipo+' · '+fmtPreco(total),
+      icon:'./icon-192.svg',
+      vibrate:[200,100,200],
+      requireInteraction:true
+    });
+  }
+  // Repetir som após 3s se não fechou
+  setTimeout(()=>{
+    if(document.getElementById('pedido-alerta').classList.contains('show')) tocarSom();
+  },3000);
+}
+
+function fecharAlerta(){
+  document.getElementById('pedido-alerta').classList.remove('show');
+}
+
+// ── RENDER CARDÁPIO ──
+function fmtPreco(v){return 'R$ '+v.toFixed(2).replace('.',',');}
+
+function renderCardapio(){
+  const cat=getCat(); const cfg=getCfg();
+  document.getElementById('header-local').textContent=cfg.endereco+' · '+cfg.horario;
+  document.getElementById('hero-horario').textContent=cfg.horario;
+  ['hamburgueres','combos','bebidas','extras'].forEach(c=>{
+    const g=document.getElementById('grid-'+c);
+    const items=cat[c]||[];
+    if(!items.length){g.innerHTML='<div class="vazio-cat">Nenhum item ainda.<br/>Adicione no painel ⚙️</div>';return;}
+    g.innerHTML=items.map(it=>`
+      <div class="item-card">
+        <div class="item-emoji">${it.emoji}</div>
+        <div class="item-info">
+          <div class="item-nome">${it.nome}</div>
+          <div class="item-desc">${it.desc}</div>
+          <div class="item-preco">${fmtPreco(it.preco)}</div>
+        </div>
+        <button class="add-btn" onclick="addItem('${it.id}','${c}')">+</button>
+      </div>`).join('');
+  });
+}
+
+function mostrarTab(t,btn){
+  ['hamburgueres','combos','bebidas','extras'].forEach(x=>document.getElementById('tab-'+x).style.display=x===t?'block':'none');
+  document.querySelectorAll('.tab').forEach(b=>b.classList.remove('ativo'));
+  btn.classList.add('ativo');
+}
+
+// ── CARRINHO ──
+function addItem(id,cat){
+  const it=getCat()[cat].find(i=>i.id===id); if(!it)return;
+  const ex=carrinho.find(c=>c.id===id);
+  ex?ex.qty++:carrinho.push({...it,qty:1});
+  atuBadge(); animBadge();
+}
+function atuBadge(){const t=carrinho.reduce((s,c)=>s+c.qty,0);document.getElementById('cart-count').textContent=t;}
+function animBadge(){const b=document.getElementById('cart-count');b.style.transform='scale(1.5)';setTimeout(()=>b.style.transform='scale(1)',180);}
+function calcTotal(){return carrinho.reduce((s,c)=>s+c.preco*c.qty,0);}
+function abrirCarrinho(){renderCarrinho();document.getElementById('overlay').classList.add('aberto');}
+function fecharCarrinho(){document.getElementById('overlay').classList.remove('aberto');}
+
+function renderCarrinho(){
+  const lista=document.getElementById('cart-lista'),form=document.getElementById('pedido-form');
+  if(!carrinho.length){
+    lista.innerHTML='<div class="cart-vazio"><span>🍔</span>Carrinho vazio — adicione itens!</div>';
+    form.style.display='none'; return;
+  }
+  lista.innerHTML=carrinho.map(it=>`
+    <div class="cart-item">
+      <span class="ci-emoji">${it.emoji}</span>
+      <span class="ci-nome">${it.nome}</span>
+      <div class="qty-wrap">
+        <button class="qty-btn" onclick="mudarQty('${it.id}',-1)">−</button>
+        <span class="qty-n">${it.qty}</span>
+        <button class="qty-btn" onclick="mudarQty('${it.id}',1)">+</button>
+      </div>
+      <span class="ci-preco">${fmtPreco(it.preco*it.qty)}</span>
+    </div>`).join('');
+  document.getElementById('total-display').textContent=fmtPreco(calcTotal());
+  form.style.display='block'; verificarPix();
+}
+
+function mudarQty(id,d){
+  const i=carrinho.findIndex(c=>c.id===id); if(i===-1)return;
+  carrinho[i].qty+=d; if(carrinho[i].qty<=0)carrinho.splice(i,1);
+  atuBadge(); renderCarrinho();
+}
+
+// ── TIPO ──
+function selecionarTipo(t){
+  tipoAtual=t;
+  ['local','retirada','delivery'].forEach(x=>document.getElementById('tipo-'+x).classList.toggle('sel',x===t));
+  document.getElementById('campo-end').style.display=t==='delivery'?'block':'none';
+}
+
+// ── TROCO / PIX ──
+function verificarTroco(){document.getElementById('troco-wrap').style.display=document.getElementById('cli-pag').value==='Dinheiro'?'flex':'none';}
+function verificarPix(){
+  const pag=document.getElementById('cli-pag').value,box=document.getElementById('pix-box'),cfg=getCfg();
+  if(pag==='PIX'){document.getElementById('pix-chave-display').textContent=cfg.pix_chave||'Não configurada';box.classList.add('show');}
+  else box.classList.remove('show');
+  verificarTroco();
+}
+function copiarPix(){
+  const cfg=getCfg(); if(!cfg.pix_chave){alert('Configure a chave PIX no painel admin.');return;}
+  navigator.clipboard.writeText(cfg.pix_chave).then(()=>{
+    const b=document.querySelector('.pix-copy');b.textContent='Copiado!';b.style.background='#16a34a';
+    setTimeout(()=>{b.textContent='Copiar';b.style.background='';},2000);
+  }).catch(()=>prompt('Copie a chave:',cfg.pix_chave));
+}
+
+// ── CONFIRMAR PEDIDO ──
+function confirmarPedido(){
+  const nome=document.getElementById('cli-nome').value.trim();
+  if(!nome){alert('Informe o nome do cliente.');return;}
+  const end=document.getElementById('cli-end').value.trim();
+  if(tipoAtual==='delivery'&&!end){alert('Informe o endereço de entrega.');return;}
+  const pag=document.getElementById('cli-pag').value;
+  const troco=document.getElementById('cli-troco').value.trim();
+  const obs=document.getElementById('cli-obs').value.trim();
+  const total=calcTotal();
+  const cfg=getCfg();
+  const agora=new Date();
+  const hora=agora.toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'});
+  const data=agora.toLocaleDateString('pt-BR');
+  const numStr=String(numPedido).padStart(3,'0');
+  const tipoLabel={local:'Comer no local',retirada:'Retirada',delivery:'Delivery'}[tipoAtual];
+
+  let itensHtml='';
+  carrinho.forEach(it=>{
+    itensHtml+=`<div>${it.qty}x ${it.nome}</div><div style="padding-left:14px;color:#555">${fmtPreco(it.preco)} un = ${fmtPreco(it.preco*it.qty)}</div>`;
+  });
+
+  const cupom=`<div style="font-family:'Courier New',monospace;font-size:12px;color:#000;background:#fff;padding:8px;width:80mm;">
+<div style="text-align:center;font-size:15px;font-weight:bold;">HAMBURGUERIA JP</div>
+<div style="text-align:center;font-size:11px;">Hambúrguer e Batatas Fritas</div>
+<div style="text-align:center;font-size:11px;">${cfg.endereco}</div>
+${cfg.whats?`<div style="text-align:center;font-size:11px;">WhatsApp: ${cfg.whats}</div>`:''}
+<div style="margin:4px 0;">================================</div>
+<div>PEDIDO #${numStr}     ${hora} - ${data}</div>
+<div style="margin:4px 0;">================================</div>
+<div>Cliente: ${nome}</div>
+<div>Tipo: ${tipoLabel}</div>
+${end?`<div>Endereço: ${end}</div>`:''}
+<div>Pagamento: ${pag}</div>
+${troco?`<div>Troco para: ${troco}</div>`:''}
+<div style="margin:4px 0;">--------------------------------</div>
+${itensHtml}
+<div style="margin:4px 0;">--------------------------------</div>
+<div style="font-size:14px;font-weight:bold;">TOTAL: ${fmtPreco(total)}</div>
+<div style="margin:4px 0;">================================</div>
+${obs?`<div>OBS: ${obs}</div><div style="margin:4px 0;">--------------------------------</div>`:''}
+<br/><div style="text-align:center;">Obrigado pela preferência!</div>
+<div style="text-align:center;">🍔 Bom apetite! 🍔</div><br/><br/><br/></div>`;
+
+  document.getElementById('print-area').innerHTML=cupom;
+  document.getElementById('print-area').style.display='block';
+
+  setTimeout(()=>{
+    window.print();
+    document.getElementById('print-area').style.display='none';
+    S.set('num_pedido',numPedido);
+    // Disparar alerta ANTES de limpar
+    dispararAlerta(numStr,nome,tipoLabel,total);
+    numPedido++;
+    carrinho=[]; atuBadge(); fecharCarrinho();
+    document.getElementById('sucesso-msg').innerHTML=pag==='PIX'?'Pedido impresso!<br/>Aguarde a confirmação do PIX. 💚':'Pedido impresso com sucesso!<br/>Bora preparar! 🔥';
+    document.getElementById('sucesso-overlay').classList.add('aberto');
+    // Reset
+    ['cli-nome','cli-end','cli-obs','cli-troco'].forEach(id=>document.getElementById(id).value='');
+    document.getElementById('cli-pag').value='Dinheiro';
+    selecionarTipo('local'); verificarPix();
+  },300);
+}
+
+function fecharSucesso(){document.getElementById('sucesso-overlay').classList.remove('aberto');}
+
+// ── ADMIN ──
+function abrirAdmin(){
+  document.getElementById('admin-overlay').classList.add('aberto');
+  if(!adminLogado){document.getElementById('admin-login').style.display='block';document.getElementById('admin-conteudo').style.display='none';}
+}
+function fecharAdmin(){document.getElementById('admin-overlay').classList.remove('aberto');}
+
+function fazerLogin(){
+  const s=document.getElementById('admin-senha').value,cfg=getCfg();
+  if(s===cfg.senha){
+    adminLogado=true;
+    document.getElementById('admin-login').style.display='none';
+    document.getElementById('admin-conteudo').style.display='block';
+    document.getElementById('admin-senha').value='';
+    document.getElementById('login-erro').style.display='none';
+    carregarAdminCat(); carregarConfig();
+  } else {document.getElementById('login-erro').style.display='block';}
+}
+
+function adminTab(t,btn){
+  ['cardapio','config','senha-sec'].forEach(x=>document.getElementById('admin-'+x).style.display='none');
+  document.getElementById('admin-'+( t==='senha'?'senha-sec':t )).style.display='block';
+  document.querySelectorAll('.admin-panel > div:last-child .atab').forEach(b=>b.classList.remove('ativo'));
+  btn.classList.add('ativo');
+}
+
+// ── ADMIN CARDÁPIO ──
+function catTab(cat,btn){
+  catAdmin=cat;
+  document.querySelectorAll('#admin-cardapio .atab').forEach(b=>b.classList.remove('ativo'));
+  btn.classList.add('ativo');
+  carregarAdminCat();
+}
+
+function carregarAdminCat(){
+  const cat=getCat(),items=cat[catAdmin]||[];
+  bufAdmin[catAdmin]=JSON.parse(JSON.stringify(items));
+  renderAdminLista();
+  document.getElementById('salvar-ok').style.display='none';
+}
+
+function getBuf(){if(!bufAdmin[catAdmin])bufAdmin[catAdmin]=[];return bufAdmin[catAdmin];}
+
+function renderAdminLista(){
+  const buf=getBuf();
+  document.getElementById('admin-itens-lista').innerHTML=buf.map((it,i)=>`
+    <div class="admin-item">
+      <div class="admin-item-top">
+        <div class="emoji-sel">${it.emoji}</div>
+        <div style="flex:1"><div style="font-weight:700;font-size:13px">${it.nome||'Novo item'}</div><div class="item-id">ID: ${it.id}</div></div>
+        <button class="del-btn" onclick="delItem(${i})">🗑 Remover</button>
+      </div>
+      <div class="arow">
+        <div class="af" style="max-width:64px"><label>Emoji</label><input value="${it.emoji}" oninput="updItem(${i},'emoji',this.value)" maxlength="4" style="text-align:center;font-size:16px;"/></div>
+        <div class="af" style="flex:3"><label>Nome</label><input value="${it.nome}" oninput="updItem(${i},'nome',this.value)" placeholder="Nome do item..."/></div>
+        <div class="af" style="max-width:88px"><label>Preço R$</label><input type="number" value="${it.preco.toFixed(2)}" step="0.50" min="0" oninput="updItem(${i},'preco',parseFloat(this.value)||0)" placeholder="0.00"/></div>
+      </div>
+      <div class="af" style="margin-top:7px"><label>Descrição</label><textarea oninput="updItem(${i},'desc',this.value)">${it.desc}</textarea></div>
+    </div>`).join('');
+}
+
+function updItem(i,campo,val){getBuf()[i][campo]=val;}
+function delItem(i){if(!confirm('Remover este item?'))return;getBuf().splice(i,1);renderAdminLista();}
+function novoItem(){
+  const p={hamburgueres:'h',combos:'c',bebidas:'b',extras:'e'}[catAdmin];
+  getBuf().push({id:p+Date.now(),emoji:'🍔',nome:'',desc:'',preco:0});
+  renderAdminLista();
+}
+function salvarCardapio(){
+  const cat=getCat();
+  cat[catAdmin]=getBuf();
+  setCat(cat); bufAdmin={};
+  renderCardapio(); carregarAdminCat();
+  const ok=document.getElementById('salvar-ok');ok.style.display='block';setTimeout(()=>ok.style.display='none',2500);
+}
+
+// ── CONFIG ──
+function carregarConfig(){
+  const c=getCfg();
+  document.getElementById('cfg-pix-tipo').value=c.pix_tipo||'CPF';
+  document.getElementById('cfg-pix-chave').value=c.pix_chave||'';
+  document.getElementById('cfg-pix-nome').value=c.pix_nome||'';
+  document.getElementById('cfg-endereco').value=c.endereco||'';
+  document.getElementById('cfg-horario').value=c.horario||'';
+  document.getElementById('cfg-whats').value=c.whats||'';
+}
+function salvarConfig(){
+  const c=getCfg();
+  c.pix_tipo=document.getElementById('cfg-pix-tipo').value;
+  c.pix_chave=document.getElementById('cfg-pix-chave').value.trim();
+  c.pix_nome=document.getElementById('cfg-pix-nome').value.trim();
+  c.endereco=document.getElementById('cfg-endereco').value.trim()||c.endereco;
+  c.horario=document.getElementById('cfg-horario').value.trim()||c.horario;
+  c.whats=document.getElementById('cfg-whats').value.trim();
+  setCfg(c); renderCardapio();
+  const ok=document.getElementById('config-ok');ok.style.display='block';setTimeout(()=>ok.style.display='none',2500);
+}
+
+// ── SENHA ──
+function alterarSenha(){
+  const atual=document.getElementById('senha-atual').value;
+  const nova=document.getElementById('senha-nova').value;
+  const conf=document.getElementById('senha-conf').value;
+  const erro=document.getElementById('senha-erro'),c=getCfg();
+  if(atual!==c.senha){erro.textContent='Senha atual incorreta.';erro.style.display='block';return;}
+  if(nova.length<4){erro.textContent='Nova senha deve ter mínimo 4 caracteres.';erro.style.display='block';return;}
+  if(nova!==conf){erro.textContent='As senhas não coincidem.';erro.style.display='block';return;}
+  c.senha=nova; setCfg(c); erro.style.display='none';
+  ['senha-atual','senha-nova','senha-conf'].forEach(id=>document.getElementById(id).value='');
+  const ok=document.getElementById('senha-ok');ok.style.display='block';setTimeout(()=>ok.style.display='none',2500);
+}
+
+// ── INIT ──
+renderCardapio();
+mostrarBannerNotif();
+</script>
+</body>
+</html>
